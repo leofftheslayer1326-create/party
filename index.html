@@ -705,6 +705,146 @@
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: #080808; }
   ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 3px; }
+
+  /* =========================================
+     MOBILE — tablet (≤768px)
+  ========================================= */
+  @media (max-width: 768px) {
+    .badge {
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      padding: 7px 16px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .hero { padding: 50px 16px 36px; }
+
+    .subtitle { letter-spacing: 1.5px; margin: 16px 0 12px; }
+
+    .emoji-row { letter-spacing: 6px; }
+
+    .countdown { gap: 12px; padding: 36px 16px; }
+
+    .cd-item { padding: 16px 20px; min-width: 72px; }
+    .cd-num  { font-size: 2.8rem; }
+    .cd-label { font-size: 0.6rem; letter-spacing: 1px; }
+
+    .section { padding: 50px 16px; }
+    .section-title { letter-spacing: 3px; margin-bottom: 28px; }
+
+    .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card { padding: 22px 14px; }
+    .card-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .card-val { font-size: 1.1rem; }
+
+    .menu-section { padding: 50px 16px; }
+    .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .menu-item { padding: 18px 10px; }
+    .menu-item .icon { font-size: 2.2rem; margin-bottom: 6px; }
+    .menu-item .name { font-size: 0.85rem; }
+    .menu-item .desc { font-size: 0.7rem; }
+
+    .hot-section { padding: 50px 16px; }
+    .hot-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+    .hot-card { padding: 24px 20px; }
+
+    .game-section { padding: 50px 16px; }
+    .race-track { padding: 14px; }
+    .lane-label { font-size: 0.7rem; width: 64px; letter-spacing: 0; }
+    .lane-bar { height: 30px; }
+    .lane-fill { font-size: 1.1rem; }
+    #race-btn { font-size: 1.5rem; padding: 14px 36px; }
+    #race-result { font-size: 1.4rem; letter-spacing: 1px; }
+
+    .gauge-section { padding: 50px 16px; }
+    .gauge-bar { height: 44px; }
+    .gauge-fill { font-size: 1.1rem; }
+
+    .dresscode-section { padding: 50px 16px; }
+    .dc-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .dc-item { padding: 20px 14px; }
+    .dc-item .dc-icon { font-size: 2.2rem; margin-bottom: 8px; }
+    .dc-item .dc-text { font-size: 0.78rem; }
+
+    .rsvp-section { padding: 60px 16px; }
+    .rsvp-text { font-size: 1rem; line-height: 1.8; margin-bottom: 28px; }
+    .btn-rsvp {
+      font-size: 1.7rem;
+      padding: 18px 0;
+      width: 100%;
+      max-width: 340px;
+      letter-spacing: 2px;
+    }
+    #rsvp-msg { font-size: 1.2rem; }
+
+    .divider { font-size: 1.4rem; letter-spacing: 8px; }
+
+    footer { padding: 36px 16px; font-size: 0.78rem; }
+
+    #age-gate p { font-size: 1rem; }
+    .age-yes { font-size: 1.5rem; padding: 16px 36px; }
+  }
+
+  /* =========================================
+     MOBILE — phone (≤480px)
+  ========================================= */
+  @media (max-width: 480px) {
+    .badge {
+      font-size: 0.55rem;
+      letter-spacing: 0.8px;
+      padding: 6px 12px;
+    }
+
+    h1.main-title { font-size: clamp(4rem, 22vw, 7rem); }
+
+    .subtitle { font-size: clamp(0.85rem, 4vw, 1.1rem); letter-spacing: 1px; }
+
+    .hero-desc { font-size: 0.92rem; line-height: 1.7; }
+
+    .emoji-row { font-size: clamp(1.6rem, 7vw, 2.5rem); letter-spacing: 4px; }
+
+    .countdown { gap: 8px; padding: 28px 12px; }
+    .cd-item { padding: 12px 14px; min-width: 62px; }
+    .cd-num  { font-size: 2.2rem; }
+
+    .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { padding: 18px 10px; border-radius: 14px; }
+    .card-icon { font-size: 2rem; }
+    .card-val { font-size: 1rem; }
+    .card-label { letter-spacing: 1px; }
+
+    .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .menu-item { padding: 16px 8px; border-radius: 12px; }
+    .menu-item .icon { font-size: 2rem; }
+
+    .hot-grid { gap: 12px; }
+    .hot-card { padding: 20px 16px; border-radius: 14px; }
+    .hot-card h3 { font-size: 1rem; letter-spacing: 1px; }
+    .hot-card p  { font-size: 0.88rem; }
+
+    .race-lane { gap: 8px; }
+    .lane-label { width: 52px; font-size: 0.62rem; }
+
+    .dc-grid { grid-template-columns: 1fr; gap: 10px; }
+
+    .btn-rsvp { font-size: 1.4rem; letter-spacing: 1px; }
+
+    .section-title { letter-spacing: 2px; }
+
+    .divider { font-size: 1.1rem; letter-spacing: 5px; }
+  }
+
+  /* =========================================
+     TOUCH — убираем hover-эффекты
+  ========================================= */
+  @media (hover: none) {
+    .menu-item:hover { transform: none; }
+    .card:hover      { transform: none !important; border-color: rgba(255,102,0,0.25); background: rgba(255,255,255,0.04); }
+    .hot-card:hover  { transform: none; }
+    .btn-rsvp:hover  { transform: none; }
+    .age-yes:hover   { transform: none; }
+  }
 </style>
 </head>
 <body>
