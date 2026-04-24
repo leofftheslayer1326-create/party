@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АЛКОВЕЧЕР 🍺 18+</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Russo+One&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #ff0066;
+    --orange: #ff6600;
+    --yellow: #ffcc00;
+    --glow-pink: #ff006688;
+    --glow-orange: #ff660066;
+  }
+
+  body {
+    background: #080808;
+    color: #fff;
+    font-family: 'Russo One', sans-serif;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='28' font-size='28'>🍺</text></svg>"), auto;
+  }
+
+  /* =========================================
+     AGE GATE
+  ========================================= */
+  #age-gate {
+    position: fixed;
+    inset: 0;
+    background: #080808;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    gap: 20px;
+  }
+
+  #age-gate h2 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(3rem, 12vw, 7rem);
+    letter-spacing: 4px;
+    color: var(--pink);
+    text-shadow: 0 0 40px var(--glow-pink);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  #age-gate p {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+  }
+
+  .age-buttons { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+
+  .age-yes {
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: #fff;
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    padding: 18px 50px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 40px var(--glow-pink);
+    transition: transform 0.1s;
+  }
+
+  .age-yes:hover { transform: scale(1.06); }
+
+  .age-no {
+    background: transparent;
+    color: rgba(255,255,255,0.3);
+    font-family: 'Russo One', sans-serif;
+    font-size: 0.9rem;
+    padding: 18px 30px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .age-no:hover { transform: translate(calc((Math.random()-0.5)*200px), calc((Math.random()-0.5)*200px)); }
+
+  /* =========================================
+     FLOATERS
+  ========================================= */
+  .floaters {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .floater {
+    position: absolute;
+    top: -80px;
+    animation: fall linear infinite;
+    opacity: 0.85;
+    user-select: none;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-80px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.1; }
+  }
+
+  /* =========================================
+     HERO
+  ========================================= */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: radial-gradient(ellipse at center, #1a0030 0%, #080808 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,0,102,0.025) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,0,102,0.025) 61px);
+    z-index: -1;
+  }
+
+  .badge {
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: #fff;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    padding: 8px 28px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: badgePulse 1.5s ease-in-out infinite;
+    box-shadow: 0 0 30px var(--glow-pink);
+  }
+
+  @keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 20px var(--glow-pink); }
+    50%       { box-shadow: 0 0 60px var(--pink), 0 0 100px var(--glow-orange); }
+  }
+
+  h1.main-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(5rem, 18vw, 13rem);
+    line-height: 0.85;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow), var(--pink));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shine 2.5s linear infinite, titleBounce 2.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px var(--glow-pink));
+  }
+
+  @keyframes shine {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  @keyframes titleBounce {
+    0%, 100% { transform: translateY(0) rotate(-1deg) scale(1); }
+    50%       { transform: translateY(-16px) rotate(1deg) scale(1.02); }
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 3.5vw, 1.6rem);
+    color: var(--yellow);
+    margin: 24px 0 16px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: flicker 4s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 18%, 22%, 24%, 53%, 55%, 100% { opacity: 1; text-shadow: 0 0 20px var(--yellow), 0 0 40px var(--yellow); }
+    20%, 23%, 54% { opacity: 0.5; text-shadow: none; }
+  }
+
+  .hero-desc {
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    color: rgba(255,255,255,0.65);
+    max-width: 640px;
+    line-height: 1.9;
+    margin-top: 10px;
+  }
+
+  .emoji-row {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: 10px;
+    margin: 20px 0;
+    animation: rowWiggle 1.2s ease-in-out infinite;
+  }
+
+  @keyframes rowWiggle {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50%       { transform: rotate(2deg) scale(1.05); }
+  }
+
+  /* =========================================
+     COUNTDOWN
+  ========================================= */
+  .countdown {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px 20px;
+    flex-wrap: wrap;
+    background: rgba(255,0,102,0.04);
+    border-top: 1px solid rgba(255,0,102,0.15);
+    border-bottom: 1px solid rgba(255,0,102,0.15);
+  }
+
+  .cd-item {
+    text-align: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,0,102,0.3);
+    border-radius: 18px;
+    padding: 22px 32px;
+    min-width: 95px;
+    backdrop-filter: blur(6px);
+    animation: cdFloat 3s ease-in-out infinite;
+  }
+
+  .cd-item:nth-child(2) { animation-delay: 0.4s; }
+  .cd-item:nth-child(3) { animation-delay: 0.8s; }
+  .cd-item:nth-child(4) { animation-delay: 1.2s; }
+
+  @keyframes cdFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .cd-num {
+    font-family: 'Bangers', cursive;
+    font-size: 3.8rem;
+    color: var(--pink);
+    line-height: 1;
+    text-shadow: 0 0 20px var(--glow-pink);
+  }
+
+  .cd-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* =========================================
+     CARDS
+  ========================================= */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 70px 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(2.5rem, 9vw, 5.5rem);
+    text-align: center;
+    letter-spacing: 5px;
+    margin-bottom: 44px;
+    color: var(--orange);
+    animation: glow 2.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 20px var(--orange); }
+    to   { text-shadow: 0 0 60px var(--orange), 0 0 100px var(--pink); }
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,102,0,0.25);
+    border-radius: 20px;
+    padding: 32px 20px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s;
+    animation: cardFloat 3.5s ease-in-out infinite;
+  }
+
+  .card:nth-child(2) { animation-delay: 0.6s; }
+  .card:nth-child(3) { animation-delay: 1.2s; }
+  .card:nth-child(4) { animation-delay: 1.8s; }
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0); box-shadow: 0 4px 20px rgba(255,102,0,0.15); }
+    50%       { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(255,102,0,0.35); }
+  }
+
+  .card:hover {
+    border-color: var(--pink);
+    background: rgba(255,0,102,0.08);
+    transform: scale(1.06) !important;
+  }
+
+  .card-icon { font-size: 3.5rem; display: block; margin-bottom: 14px; }
+  .card-label { font-size: 0.75rem; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; margin-bottom: 8px; }
+  .card-val { font-size: 1.3rem; }
+
+  /* =========================================
+     MENU
+  ========================================= */
+  .menu-section {
+    position: relative;
+    z-index: 1;
+    padding: 70px 20px;
+    background: rgba(255,255,255,0.015);
+    border-top: 1px solid rgba(255,102,0,0.15);
+    border-bottom: 1px solid rgba(255,102,0,0.15);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .menu-item {
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px;
+    padding: 26px 16px;
+    text-align: center;
+    border: 1px solid rgba(255,204,0,0.18);
+    transition: transform 0.2s;
+    cursor: default;
+  }
+
+  .menu-item:hover {
+    transform: scale(1.1) rotate(-2deg);
+    border-color: var(--yellow);
+    background: rgba(255,204,0,0.07);
+  }
+
+  .menu-item .icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 10px;
+    animation: iconSpin 5s linear infinite;
+  }
+
+  .menu-item:nth-child(odd) .icon { animation-direction: reverse; animation-duration: 7s; }
+
+  @keyframes iconSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .menu-item .name { font-size: 1rem; color: var(--yellow); margin-bottom: 5px; }
+  .menu-item .desc { font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+  /* =========================================
+     HOT SECTION (18+)
+  ========================================= */
+  .hot-section {
+    position: relative;
+    z-index: 1;
+    padding: 70px 20px;
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 40px;
+  }
+
+  .hot-card {
+    background: linear-gradient(135deg, rgba(255,0,102,0.08), rgba(255,102,0,0.06));
+    border: 1px solid rgba(255,0,102,0.25);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: left;
+    animation: hotPulse 4s ease-in-out infinite;
+  }
+
+  .hot-card:nth-child(2) { animation-delay: 1s; }
+  .hot-card:nth-child(3) { animation-delay: 2s; }
+
+  @keyframes hotPulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255,0,102,0.1); }
+    50%       { box-shadow: 0 0 40px rgba(255,0,102,0.3); }
+  }
+
+  .hot-card:hover { transform: translateY(-6px) scale(1.02); transition: transform 0.3s; }
+
+  .hot-card .hc-icon { font-size: 3rem; margin-bottom: 14px; display: block; animation: iconBounce 1.5s ease-in-out infinite; }
+  @keyframes iconBounce { 0%,100% { transform:scale(1); } 50% { transform:scale(1.2) rotate(5deg); } }
+
+  .hot-card h3 { font-size: 1.2rem; color: var(--pink); margin-bottom: 10px; letter-spacing: 2px; text-transform: uppercase; }
+  .hot-card p { font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+  /* =========================================
+     SAUSAGE RACE (MINI GAME)
+  ========================================= */
+  .game-section {
+    position: relative;
+    z-index: 1;
+    padding: 70px 20px;
+    background: rgba(255,204,0,0.03);
+    border-top: 1px solid rgba(255,204,0,0.1);
+    border-bottom: 1px solid rgba(255,204,0,0.1);
+    text-align: center;
+  }
+
+  .race-track {
+    max-width: 700px;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255,204,0,0.2);
+  }
+
+  .race-lane {
+    display: flex;
+    align-items: center;
+    margin: 14px 0;
+    gap: 12px;
+  }
+
+  .lane-label { font-size: 0.8rem; width: 80px; text-align: right; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+
+  .lane-bar {
+    flex: 1;
+    height: 36px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 100px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .lane-fill {
+    height: 100%;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    padding-right: 8px;
+    justify-content: flex-end;
+    font-size: 1.4rem;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .lane-fill.beer  { background: linear-gradient(90deg, #b8722a, #f5c842); }
+  .lane-fill.sausage { background: linear-gradient(90deg, #8B3A3A, #e86b4a); }
+  .lane-fill.boobs { background: linear-gradient(90deg, #6a006a, #ff69b4); }
+
+  #race-btn {
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: #000;
+    border: none;
+    padding: 16px 50px;
+    border-radius: 100px;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: transform 0.1s;
+    box-shadow: 0 0 30px rgba(255,204,0,0.4);
+  }
+
+  #race-btn:hover { transform: scale(1.05); }
+  #race-btn:active { transform: scale(0.97); }
+
+  #race-result {
+    margin-top: 20px;
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    min-height: 50px;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  /* =========================================
+     BEER GAUGE
+  ========================================= */
+  .gauge-section {
+    position: relative;
+    z-index: 1;
+    padding: 60px 20px;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .gauge-bar {
+    width: 100%;
+    height: 55px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 100px;
+    overflow: hidden;
+    border: 2px solid rgba(255,204,0,0.25);
+    margin: 20px 0 10px;
+  }
+
+  .gauge-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, #b8722a, #f5c842, #ff6600, #f5c842);
+    background-size: 300% 100%;
+    animation: gaugeFill 4s ease-out forwards, gaugeBg 1.5s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 16px;
+    font-size: 1.4rem;
+  }
+
+  @keyframes gaugeFill { 0% { width: 0%; } 100% { width: 100%; } }
+  @keyframes gaugeBg { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+
+  /* =========================================
+     DRESS CODE
+  ========================================= */
+  .dresscode-section {
+    position: relative;
+    z-index: 1;
+    padding: 70px 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .dc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .dc-item {
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .dc-item.allowed  { background: rgba(0,255,100,0.06); border: 1px solid rgba(0,255,100,0.2); }
+  .dc-item.banned   { background: rgba(255,0,0,0.06);   border: 1px solid rgba(255,0,0,0.2); }
+
+  .dc-item .dc-icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+  .dc-item .dc-text { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .dc-item.allowed .dc-head { color: #00ff64; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; }
+  .dc-item.banned  .dc-head { color: #ff4444; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* =========================================
+     RSVP
+  ========================================= */
+  .rsvp-section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    text-align: center;
+    background: radial-gradient(ellipse at center, #1a0020 0%, #080808 70%);
+  }
+
+  .rsvp-text {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    margin: 0 auto 40px;
+    line-height: 2;
+  }
+
+  .btn-rsvp {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: #fff;
+    font-family: 'Bangers', cursive;
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    padding: 22px 70px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    animation: rsvpPulse 1.6s ease-in-out infinite;
+    box-shadow: 0 0 50px var(--glow-pink);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.1s;
+  }
+
+  .btn-rsvp::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -60%;
+    width: 35%; height: 200%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+    animation: shimmer 2.2s infinite;
+  }
+
+  @keyframes shimmer { 0% { left:-60%; } 100% { left:120%; } }
+  @keyframes rsvpPulse {
+    0%, 100% { box-shadow: 0 0 30px var(--glow-pink); }
+    50%       { box-shadow: 0 0 80px var(--pink), 0 0 120px var(--glow-orange); }
+  }
+
+  .btn-rsvp:hover  { transform: scale(1.07) rotate(-1deg); }
+  .btn-rsvp:active { transform: scale(0.96); }
+
+  #rsvp-msg {
+    margin-top: 30px;
+    font-size: 1.6rem;
+    display: none;
+    color: var(--yellow);
+    animation: badgePulse 1s ease-in-out 3;
+  }
+
+  /* =========================================
+     DIVIDER
+  ========================================= */
+  .divider {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 2rem;
+    letter-spacing: 14px;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  /* =========================================
+     BOOM
+  ========================================= */
+  .boom {
+    position: fixed;
+    pointer-events: none;
+    animation: boomAnim 0.7s ease-out forwards;
+    z-index: 9999;
+    user-select: none;
+  }
+
+  @keyframes boomAnim {
+    0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(3.5) rotate(200deg); opacity: 0; }
+  }
+
+  /* =========================================
+     SCROLL REVEAL
+  ========================================= */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* =========================================
+     FOOTER
+  ========================================= */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 50px 20px;
+    color: rgba(255,255,255,0.18);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    line-height: 2;
+  }
+
+  /* =========================================
+     SCROLL BAR
+  ========================================= */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #080808; }
+  ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div id="age-gate">
+  <div style="font-size:4rem;">🍺🌭🔥</div>
+  <h2>18+</h2>
+  <p>Сюда заходят только взрослые, готовые к серьёзному веселью.<br>Тебе уже есть 18?</p>
+  <div class="age-buttons">
+    <button class="age-yes" onclick="enterSite()">ДА, МНЕ 18+ 🍺</button>
+    <button class="age-no" id="nope-btn">Нет...</button>
+  </div>
+</div>
+
+<!-- FLOATERS -->
+<div class="floaters" id="floaters"></div>
+
+<!-- ======== HERO ======== -->
+<section class="hero">
+  <div class="badge">⚠️ СТРОГО 18+ · ТОЛЬКО ДЛЯ СВОИХ · ОБЯЗАТЕЛЬНО К ПОСЕЩЕНИЮ ⚠️</div>
+
+  <h1 class="main-title">АЛКО<br>ВЕЧЕР</h1>
+
+  <div class="subtitle">Та самая вечеринка, о которой не вспомнишь утром</div>
+
+  <div class="emoji-row">🍺🌭💃🌭🍺</div>
+
+  <p class="hero-desc">
+    Пиво рекой. Колбаски такие сочные, что стекает по локтю.<br>
+    Горячие тела на танцполе. Холодное пиво в руке.<br>
+    Ты либо <strong style="color:var(--pink)">с нами</strong>, либо <strong style="color:rgba(255,255,255,0.25)">дома с котом и сериалами</strong>.
+  </p>
+</section>
+
+<!-- ======== COUNTDOWN ======== -->
+<div class="countdown reveal">
+  <div class="cd-item"><div class="cd-num" id="cd-d">00</div><div class="cd-label">дней</div></div>
+  <div class="cd-item"><div class="cd-num" id="cd-h">00</div><div class="cd-label">часов</div></div>
+  <div class="cd-item"><div class="cd-num" id="cd-m">00</div><div class="cd-label">минут</div></div>
+  <div class="cd-item"><div class="cd-num" id="cd-s">00</div><div class="cd-label">секунд</div></div>
+</div>
+
+<!-- ======== INFO CARDS ======== -->
+<section class="section reveal">
+  <div class="section-title">ДЕТАЛИ</div>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-icon">📅</span>
+      <div class="card-label">Когда</div>
+      <div class="card-val">Суббота, 10 мая</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🕗</span>
+      <div class="card-label">Во сколько</div>
+      <div class="card-val">19:00 — до утра</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">📍</span>
+      <div class="card-label">Где</div>
+      <div class="card-val">Уточним в чате</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">💸</span>
+      <div class="card-label">Взнос</div>
+      <div class="card-val">Принеси пиво 🍺</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider reveal">🔥 · 🍺 · 🌭 · 🍺 · 🔥</div>
+
+<!-- ======== MENU ======== -->
+<section class="menu-section reveal">
+  <div class="section-title" style="color:var(--yellow);">ЧТО ТЕБЯ ЖДЁТ</div>
+  <div class="menu-grid">
+    <div class="menu-item"><span class="icon">🍺</span><div class="name">Пиво</div><div class="desc">Много. Холодное. Безлимит.</div></div>
+    <div class="menu-item"><span class="icon">🌭</span><div class="name">Колбаски</div><div class="desc">Толстые, сочные, горячие</div></div>
+    <div class="menu-item"><span class="icon">🥩</span><div class="name">Мясо</div><div class="desc">С дымком на углях</div></div>
+    <div class="menu-item"><span class="icon">🥃</span><div class="name">Крепкое</div><div class="desc">Для серьёзных людей</div></div>
+    <div class="menu-item"><span class="icon">🍾</span><div class="name">Игристое</div><div class="desc">Для дам и джентльменов</div></div>
+    <div class="menu-item"><span class="icon">🎵</span><div class="name">Музыка</div><div class="desc">Громко. Соседи не спят.</div></div>
+    <div class="menu-item"><span class="icon">💃</span><div class="name">Танцы</div><div class="desc">Разные. Горячие.</div></div>
+    <div class="menu-item"><span class="icon">🎲</span><div class="name">Пьяные игры</div><div class="desc">Кто крайний — пьёт</div></div>
+    <div class="menu-item"><span class="icon">🫂</span><div class="name">Обнимашки</div><div class="desc">Бесплатно для всех</div></div>
+    <div class="menu-item"><span class="icon">🌙</span><div class="name">Ночёвка</div><div class="desc">Место найдётся</div></div>
+  </div>
+</section>
+
+<div class="divider reveal">💋 · 🍺 · 🔥 · 🍺 · 💋</div>
+
+<!-- ======== HOT SECTION ======== -->
+<section class="hot-section reveal">
+  <div class="section-title" style="color:var(--pink);">ЧТО РЕАЛЬНО БУДЕТ 🔥</div>
+  <div class="hot-grid">
+
+    <div class="hot-card">
+      <span class="hc-icon">🌭</span>
+      <h3>Колбасный конкурс</h3>
+      <p>Кто съест самую длинную колбаску быстрее всех — тот герой вечера. Приз — ящик пива и вечная слава.</p>
+    </div>
+
+    <div class="hot-card">
+      <span class="hc-icon">🍺</span>
+      <h3>Пивной марафон</h3>
+      <p>Классика жанра. Три раунда. Кто последний стоит на ногах — получает корону и уважение компании.</p>
+    </div>
+
+    <div class="hot-card">
+      <span class="hc-icon">💃</span>
+      <h3>Конкурс стриптиза</h3>
+      <p>Снимаешь столько, сколько хочешь. Куртку, свитер, носки. Победитель — самый раскрепощённый.</p>
+    </div>
+
+    <div class="hot-card">
+      <span class="hc-icon">😈</span>
+      <h3>Правда или действие</h3>
+      <p>Взрослая версия. Без цензуры. Карты уже приготовлены. Трусишь — пьёшь штрафной.</p>
+    </div>
+
+    <div class="hot-card">
+      <span class="hc-icon">🎯</span>
+      <h3>Пивной пинг-понг</h3>
+      <p>Beer Pong. 2 на 2. Проигравшая команда допивает всё со стола. Ставки высокие.</p>
+    </div>
+
+    <div class="hot-card">
+      <span class="hc-icon">🌶️</span>
+      <h3>Горячий стол</h3>
+      <p>Колбаски, соусы, острая закуска. Кто съест самый острый перец — тот легенда. Вода не помогает.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======== RACE GAME ======== -->
+<section class="game-section reveal">
+  <div class="section-title" style="color:var(--yellow);">ГОНКИ 🏁</div>
+  <p style="color:rgba(255,255,255,0.5); margin-bottom:10px;">Что победит на вечеринке?</p>
+
+  <div class="race-track">
+    <div class="race-lane">
+      <div class="lane-label">ПИВО</div>
+      <div class="lane-bar"><div class="lane-fill beer" id="r-beer">🍺</div></div>
+    </div>
+    <div class="race-lane">
+      <div class="lane-label">КОЛБАСКИ</div>
+      <div class="lane-bar"><div class="lane-fill sausage" id="r-sausage">🌭</div></div>
+    </div>
+    <div class="race-lane">
+      <div class="lane-label">ТАНЦЫ</div>
+      <div class="lane-bar"><div class="lane-fill boobs" id="r-boobs">💃</div></div>
+    </div>
+  </div>
+
+  <button id="race-btn" onclick="startRace()">🏁 СТАРТ!</button>
+  <div id="race-result"></div>
+</section>
+
+<!-- ======== BEER GAUGE ======== -->
+<section class="gauge-section reveal">
+  <div class="section-title">УРОВЕНЬ ПИВА</div>
+  <div style="color:rgba(255,255,255,0.4); font-size:0.85rem; letter-spacing:2px; text-transform:uppercase;">Ожидаемое количество</div>
+  <div class="gauge-bar"><div class="gauge-fill">🍺 БЕСКОНЕЧНО</div></div>
+  <div style="color:rgba(255,255,255,0.3); font-size:0.8rem; margin-top:8px;">* Если закончится — кто-то не выполнил домашнее задание</div>
+</section>
+
+<!-- ======== DRESS CODE ======== -->
+<section class="dresscode-section reveal">
+  <div class="section-title">ДРЕСС-КОД</div>
+  <div class="dc-grid">
+    <div class="dc-item allowed">
+      <span class="dc-icon">👙</span>
+      <div class="dc-head">✅ Можно</div>
+      <div class="dc-text">Всё откровенное приветствуется. Чем меньше — тем горячее вечеринка.</div>
+    </div>
+    <div class="dc-item allowed">
+      <span class="dc-icon">👠</span>
+      <div class="dc-head">✅ Можно</div>
+      <div class="dc-text">Высокие каблуки, короткие юбки, рваные джинсы — всё ок.</div>
+    </div>
+    <div class="dc-item allowed">
+      <span class="dc-icon">🎩</span>
+      <div class="dc-head">✅ Можно</div>
+      <div class="dc-text">Костюм героя, пижама, купальник — приходи как хочешь.</div>
+    </div>
+    <div class="dc-item banned">
+      <span class="dc-icon">😐</span>
+      <div class="dc-head">❌ Нельзя</div>
+      <div class="dc-text">Скучный вид. Серые водолазки. Унылые рожи. Оставь дома.</div>
+    </div>
+    <div class="dc-item banned">
+      <span class="dc-icon">🧥</span>
+      <div class="dc-head">❌ Нельзя</div>
+      <div class="dc-text">Пальто до пола. Ты на вечеринку пришёл, а не в оперу.</div>
+    </div>
+    <div class="dc-item banned">
+      <span class="dc-icon">😤</span>
+      <div class="dc-head">❌ Нельзя</div>
+      <div class="dc-text">Нытьё, трезвость и «мне завтра рано вставать». Домой.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider reveal">🍺 · 💥 · 🌭 · 💥 · 🍺</div>
+
+<!-- ======== RSVP ======== -->
+<section class="rsvp-section reveal">
+  <div class="section-title" style="color:var(--pink);">ТЫ ИДЁШЬ?</div>
+  <p class="rsvp-text">
+    Не придумывай отмазки. Не ищи причин.<br>
+    Одна кнопка отделяет тебя от лучшей ночи года.<br>
+    Пиво уже холодеет. Колбаски уже шкворчат.<br>
+    <strong style="color:var(--pink)">Мы тебя ждём.</strong>
+  </p>
+  <button class="btn-rsvp" onclick="handleRSVP()">🍺 Я ИДУ! 🍺</button>
+  <div id="rsvp-msg"></div>
+</section>
+
+<footer>
+  🍺 Организовано с любовью, без трезвости и без сожалений 🍺<br>
+  <span style="font-size:0.75rem; opacity:0.5;">Только для своих · Строго 18+ · Что произошло на вечеринке — остаётся на вечеринке</span><br>
+  <span style="font-size:0.7rem; opacity:0.3; margin-top:8px; display:block;">© 2025 Лучшая Компания В Мире</span>
+</footer>
+
+<script>
+// =========================================
+// AGE GATE
+// =========================================
+function enterSite() {
+  const gate = document.getElementById('age-gate');
+  gate.style.transition = 'opacity 0.5s';
+  gate.style.opacity = '0';
+  setTimeout(() => gate.remove(), 500);
+}
+
+// Move "no" button away on hover
+const nopeBtn = document.getElementById('nope-btn');
+nopeBtn.addEventListener('mouseover', function() {
+  const x = (Math.random() - 0.5) * 400;
+  const y = (Math.random() - 0.5) * 300;
+  nopeBtn.style.transform = `translate(${x}px, ${y}px)`;
+  nopeBtn.style.transition = 'transform 0.3s';
+});
+
+// =========================================
+// FLOATERS
+// =========================================
+const EMOJIS = ['🍺','🌭','🍺','🌭','🍺','💃','🥩','🎵','🍾','🥃','🔥','💥','😈','🌶️','💋','🎲'];
+const floatCont = document.getElementById('floaters');
+
+function spawnFloater() {
+  const el = document.createElement('div');
+  el.className = 'floater';
+  el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (1.2 + Math.random() * 2.8) + 'rem';
+  el.style.animationDuration  = (5 + Math.random() * 9) + 's';
+  el.style.animationDelay     = (Math.random() * 2) + 's';
+  floatCont.appendChild(el);
+  setTimeout(() => el.remove(), 16000);
+}
+
+for (let i = 0; i < 35; i++) setTimeout(spawnFloater, i * 250);
+setInterval(spawnFloater, 550);
+
+// =========================================
+// CLICK BOOM
+// =========================================
+document.addEventListener('click', function(e) {
+  for (let i = 0; i < 3; i++) {
+    const b = document.createElement('div');
+    b.className = 'boom';
+    b.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    b.style.left = (e.clientX - 20 + (Math.random()-0.5)*60) + 'px';
+    b.style.top  = (e.clientY - 20 + (Math.random()-0.5)*60) + 'px';
+    b.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 800);
+  }
+});
+
+// =========================================
+// COUNTDOWN
+// =========================================
+const PARTY_DATE = new Date('2025-05-10T19:00:00');
+
+function tick() {
+  let diff = Math.max(0, PARTY_DATE - new Date());
+  const d = Math.floor(diff / 86400000); diff %= 86400000;
+  const h = Math.floor(diff / 3600000);  diff %= 3600000;
+  const m = Math.floor(diff / 60000);    diff %= 60000;
+  const s = Math.floor(diff / 1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+// =========================================
+// RACE MINI GAME
+// =========================================
+let racing = false;
+
+function startRace() {
+  if (racing) return;
+  racing = true;
+
+  const btn = document.getElementById('race-btn');
+  btn.textContent = '🏁 ЕДУТ!';
+  btn.disabled = true;
+
+  const bars = {
+    beer:    document.getElementById('r-beer'),
+    sausage: document.getElementById('r-sausage'),
+    boobs:   document.getElementById('r-boobs')
+  };
+
+  const positions = { beer: 0, sausage: 0, boobs: 0 };
+  const names = { beer: '🍺 ПИВО', sausage: '🌭 КОЛБАСКИ', boobs: '💃 ТАНЦЫ' };
+  let winner = null;
+
+  const interval = setInterval(() => {
+    Object.keys(positions).forEach(k => {
+      if (!winner) {
+        positions[k] = Math.min(100, positions[k] + Math.random() * 6);
+        bars[k].style.width = positions[k] + '%';
+      }
+    });
+
+    if (!winner) {
+      const w = Object.keys(positions).find(k => positions[k] >= 100);
+      if (w) {
+        winner = w;
+        clearInterval(interval);
+        const msgs = {
+          beer:    '🍺 ПИВО ПОБЕЖДАЕТ! КАК ВСЕГДА!',
+          sausage: '🌭 КОЛБАСКИ РВУТ ВСЁ! СОЧНАЯ ПОБЕДА!',
+          boobs:   '💃 ТАНЦЫ УДЕЛАЛИ ВСЕХ! ГОРЯЧО!'
+        };
+        document.getElementById('race-result').textContent = msgs[w];
+
+        btn.textContent = '🔄 СНОВА';
+        btn.disabled = false;
+        btn.onclick = resetRace;
+      }
+    }
+  }, 80);
+}
+
+function resetRace() {
+  ['r-beer','r-sausage','r-boobs'].forEach(id => {
+    document.getElementById(id).style.width = '0%';
+  });
+  document.getElementById('race-result').textContent = '';
+  const btn = document.getElementById('race-btn');
+  btn.textContent = '🏁 СТАРТ!';
+  btn.onclick = startRace;
+  racing = false;
+}
+
+// =========================================
+// RSVP
+// =========================================
+const RSVP_MSGS = [
+  '🎉 КРАСАВЧИК/КРАСОТКА! ЖДЁМ ТЕБЯ С ЯЩИКОМ!',
+  '🍺 ТЫ — ЛУЧШИЙ ЧЕЛОВЕК НА ЗЕМЛЕ!',
+  '🔥 ВЕЧЕРИНКА НАЧНЁТСЯ КОГДА ТЫ ПРИДЁШЬ!',
+  '💃 КОЛБАСКИ УЖЕ ШКВОРЧАТ, НЕ ОПАЗДЫВАЙ!',
+  '😈 ЗНАЛ, ЧТО НЕ ОТКАЖЕШЬСЯ!',
+  '🌭 ТВОЯ КОЛБАСКА УЖЕ ЗАРЕЗЕРВИРОВАНА!'
+];
+
+function handleRSVP() {
+  const msg = document.getElementById('rsvp-msg');
+  msg.textContent = RSVP_MSGS[Math.floor(Math.random() * RSVP_MSGS.length)];
+  msg.style.display = 'block';
+
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'boom';
+      el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      el.style.left = (10 + Math.random() * 80) + 'vw';
+      el.style.top  = (10 + Math.random() * 80) + 'vh';
+      el.style.fontSize = (2 + Math.random() * 3) + 'rem';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 800);
+    }, i * 60);
+  }
+}
+
+// =========================================
+// SCROLL REVEAL
+// =========================================
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
